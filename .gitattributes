@@ -1,0 +1,3 @@
+upstream/** linguist-vendored
+skills/** linguist-generated
+agents/** linguist-generated
