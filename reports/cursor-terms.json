@@ -1,0 +1,276 @@
+{
+  "upstreamCommit": "8b41f6814e682e6c9614ab8537724a0dc72bdc3a",
+  "files": {
+    "README.md": [
+      "todolist",
+      "generalPurpose",
+      "poteto-agent",
+      "comment-sicko",
+      ".cursor/rules/",
+      "Cursor-only features",
+      "`/loop`",
+      "custom mode",
+      "Cursor plan mode",
+      ".cursor/",
+      "Cursor",
+      "Claude Code"
+    ],
+    "agents/comment-sicko.md": [
+      "comment-sicko"
+    ],
+    "agents/poteto-agent.md": [
+      "todolist",
+      "generalPurpose",
+      "poteto-agent",
+      "claude-",
+      "~/.cursor/plugins/",
+      ".cursor/"
+    ],
+    "docs/guide/01-setup.md": [
+      "todolist",
+      "inherit-parent",
+      "pstack-models.mdc",
+      ".cursor/skills/",
+      ".cursor/rules/",
+      ".cursor/",
+      "Cursor",
+      "Claude Code"
+    ],
+    "docs/guide/02-poteto-mode.md": [
+      "todolist"
+    ],
+    "docs/guide/05-build-and-clean.md": [
+      "comment-sicko",
+      "Cursor-only features"
+    ],
+    "docs/guide/06-verify-and-ship.md": [
+      ".cursor/skills/",
+      ".cursor/"
+    ],
+    "docs/guide/07-overnight.md": [
+      "Cursor-only features",
+      "`/loop`",
+      "Cursor"
+    ],
+    "docs/guide/09-make-it-yours.md": [
+      ".cursor/skills/",
+      ".cursor/rules/",
+      "Cursor-only features",
+      ".cursor/",
+      "Cursor"
+    ],
+    "docs/guide/10-recipes-and-pitfalls.md": [
+      "inherit-parent",
+      "Cursor-only features",
+      "`/loop`"
+    ],
+    "docs/guide/README.md": [
+      "todolist"
+    ],
+    "docs/harness/claude-code.md": [
+      "`Task`",
+      "AskQuestion",
+      "todolist",
+      "generalPurpose",
+      "poteto-agent",
+      "comment-sicko",
+      "`readonly: true`",
+      "`environment: \"cloud\"`",
+      "cloud_base_branch",
+      "`run_in_background: true`",
+      "`resume`",
+      "file_attachments",
+      "claude-",
+      "gemini-",
+      "inherit-parent",
+      "pstack-models.mdc",
+      ".cursor/skills/",
+      "~/.cursor/plugins/",
+      ".cursor/rules/",
+      "agent-transcripts",
+      "Cursor-only features",
+      ".cursor/",
+      "Cursor",
+      "Claude Code",
+      "AskUserQuestion"
+    ],
+    "skills/arena/SKILL.md": [
+      "`Task`",
+      "todolist",
+      "generalPurpose",
+      "`run_in_background: true`",
+      "claude-",
+      "gemini-",
+      "inherit-parent",
+      "pstack-models.mdc",
+      ".cursor/rules/",
+      ".cursor/"
+    ],
+    "skills/automate-me/SKILL.md": [
+      "AskQuestion",
+      ".cursor/skills/",
+      "agent-transcripts",
+      "Cursor-only features",
+      ".cursor/",
+      "Cursor"
+    ],
+    "skills/create-verification-skill/SKILL.md": [
+      ".cursor/skills/",
+      ".cursor/"
+    ],
+    "skills/figure-it-out/SKILL.md": [
+      "todolist"
+    ],
+    "skills/how/SKILL.md": [
+      "`Task`",
+      "generalPurpose",
+      "`readonly: true`"
+    ],
+    "skills/interrogate/SKILL.md": [
+      "generalPurpose"
+    ],
+    "skills/maintain-verification-skill/SKILL.md": [
+      ".cursor/skills/",
+      ".cursor/"
+    ],
+    "skills/make-bot-ui/SKILL.md": [
+      "Cursor-only features"
+    ],
+    "skills/no-comments/SKILL.md": [
+      "`Task`",
+      "comment-sicko"
+    ],
+    "skills/no-prose/SKILL.md": [
+      ".cursor/skills/",
+      ".cursor/rules/",
+      ".cursor/"
+    ],
+    "skills/poteto-help/SKILL.md": [
+      "todolist",
+      "poteto-agent",
+      "inherit-parent",
+      "pstack-models.mdc",
+      ".cursor/rules/",
+      "Cursor-only features",
+      "`/loop`",
+      ".cursor/",
+      "Cursor",
+      "Claude Code"
+    ],
+    "skills/poteto-help/references/prompting.md": [
+      "`/loop`"
+    ],
+    "skills/poteto-mode/SKILL.md": [
+      "`Task`",
+      "todolist",
+      "generalPurpose",
+      "poteto-agent",
+      "`run_in_background: true`",
+      "claude-",
+      "gemini-",
+      "inherit-parent",
+      "pstack-models.mdc",
+      ".cursor/rules/",
+      "Cursor-only features",
+      ".cursor/",
+      "Cursor"
+    ],
+    "skills/poteto-mode/playbooks/authoring-a-skill.md": [
+      "Cursor-only features",
+      "Cursor"
+    ],
+    "skills/poteto-mode/playbooks/autonomous-run.md": [
+      "AskQuestion",
+      "`/loop`",
+      "Cursor"
+    ],
+    "skills/poteto-mode/playbooks/autopilot-full.md": [
+      "Cursor-only features",
+      "Cursor"
+    ],
+    "skills/poteto-mode/playbooks/babysit.md": [
+      "Cursor-only features"
+    ],
+    "skills/poteto-mode/playbooks/bug-fix.md": [
+      "claude-",
+      "`/loop`",
+      "Cursor"
+    ],
+    "skills/poteto-mode/playbooks/eval.md": [
+      "claude-",
+      "agent-transcripts",
+      ".cursor/"
+    ],
+    "skills/poteto-mode/playbooks/feature.md": [
+      "claude-"
+    ],
+    "skills/poteto-mode/playbooks/hillclimb.md": [
+      "claude-"
+    ],
+    "skills/poteto-mode/playbooks/opening-a-pr.md": [
+      "Cursor-only features"
+    ],
+    "skills/poteto-mode/playbooks/perf-issue.md": [
+      "claude-"
+    ],
+    "skills/poteto-mode/playbooks/refactoring.md": [
+      "claude-"
+    ],
+    "skills/poteto-mode/playbooks/session-pickup.md": [
+      "agent-transcripts",
+      ".cursor/"
+    ],
+    "skills/poteto-mode/playbooks/shipping.md": [
+      "Cursor-only features",
+      "`/loop`",
+      "Cursor"
+    ],
+    "skills/poteto-mode/playbooks/visual-parity.md": [
+      "`/loop`"
+    ],
+    "skills/poteto-mode/playbooks/worktree-cleanup.md": [
+      ".cursor/",
+      "Cursor"
+    ],
+    "skills/poteto-mode/references/bugbot-triage.md": [
+      "Cursor-only features"
+    ],
+    "skills/recall/SKILL.md": [
+      "agent-transcripts",
+      ".cursor/"
+    ],
+    "skills/reflect/SKILL.md": [
+      ".cursor/skills/",
+      ".cursor/"
+    ],
+    "skills/setup-pstack/SKILL.md": [
+      "`Task`",
+      "AskQuestion",
+      "generalPurpose",
+      "claude-",
+      "gemini-",
+      "inherit-parent",
+      "pstack-models.mdc",
+      ".cursor/rules/",
+      ".cursor/",
+      "Cursor"
+    ],
+    "skills/show-me-your-work/SKILL.md": [
+      "agent-transcripts",
+      ".cursor/"
+    ],
+    "skills/swarm/SKILL.md": [
+      "`Task`",
+      "todolist",
+      "generalPurpose",
+      "`environment: \"cloud\"`",
+      "cloud_base_branch",
+      "`run_in_background: true`",
+      "claude-",
+      "inherit-parent",
+      "pstack-models.mdc",
+      ".cursor/rules/",
+      ".cursor/"
+    ]
+  }
+}
