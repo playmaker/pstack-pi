@@ -6,9 +6,22 @@
 
 > 0.15.51 @ `8b41f68`（2026-12-10）· MIT · 衍生自 cursor/plugins/pstack
 
-## 安装
+## 依赖
 
-要求：Pi ≥ 1.9，[`pi-subagents`](https://github.com/tintinweb/pi-subagents) ≥ 0.26（子代理与包内 agents）。可选：`ask_user_question`、pi-tasks、`interactive_shell`（缺失时 adapter 给出降级）。
+本包不绑定任何模型，也不绑定私有工具。模型在 setup 时从 `pi --list-models` 动态发现；它点名的每个工具要么是 Pi 内置，要么是本包自己的，要么是下表列出的扩展。每个可选依赖在 adapter 里都有降级路径，缺了也能用。
+
+| 依赖 | 包 | 用途 | 缺失时 |
+| --- | --- | --- | --- |
+| Pi | `@earendil-works/pi-coding-agent` ≥ 1.9 | 宿主；以 peer 形式提供 `typebox` 与扩展 API | — |
+| **pi-subagents**（必需） | [`npm:@tintinweb/pi-subagents`](https://github.com/tintinweb/pi-subagents) ≥ 0.26 | `Agent` 工具与包内 agents `poteto-agent` / `comment-sicko` | pstack 的委托步骤在主对话里顺序执行，并声明失去了独立上下文 |
+| ask-user-question（可选） | 任何注册 `ask_user_question` 的扩展，例如 `npm:@juicesharp/rpiv-ask-user-question` | `/setup-pstack` 与 `pstack-sync` 的确认 | 在对话里用编号选项提问 |
+| pi-tasks（可选） | `npm:@tintinweb/pi-tasks` | playbook 步骤清单（`TaskCreate` / `TaskUpdate`） | 清单保留在回复里，每个阶段手动更新 |
+| interactive-shell（可选） | `npm:pi-interactive-shell` | 替代 Cursor 的 `/loop`（monitor 模式） | 定时 shell 命令（`sleep N && <check>`）后自行复查 |
+| skill-creator（可选） | 任何 `skill-creator` skill，例如 `npm:@asnd/skill-creator` | 替代 Cursor 的 `create-skill` | 按 agentskills.io 的 Agent Skills 格式手写 |
+
+已在 Pi 1.9.1、1.10.0 与 pi-subagents 0.26.3 上验证。`tests/portability.test.mjs` 会在手写文件出现表外工具或具体 provider 时让构建失败。
+
+## 安装
 
 ```bash
 pi install git:github.com/playmaker/pstack-pi      # 或 pi install ./pstack-pi 本地安装

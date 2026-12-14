@@ -4,6 +4,10 @@ Changes to the Pi package. Upstream pstack content is vendored; this log records
 
 ## [Unreleased]
 
+### Changed
+
+- Portability: `poteto-agent` no longer scopes `tools:` (all Pi built-ins by default) and `comment-sicko` names only Pi built-ins (`read, bash, grep, find, ls`). Neither agent, the adapter nor the templates name an extension tool or a provider id any more. `tests/portability.test.mjs` keeps it that way; the README documents every dependency with its fallback.
+
 ## [0.1.0] - 2026-12-11
 
 ### Added

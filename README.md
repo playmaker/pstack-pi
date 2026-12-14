@@ -6,9 +6,22 @@ A native **Pi package** for [pstack](https://github.com/cursor/plugins/tree/main
 
 > Upstream `pstack` 0.15.51 @ `8b41f68` (2026-12-10) · MIT · derived from `cursor/plugins/pstack`
 
-## Install
+## Dependencies
 
-Requirements: Pi ≥ 1.9 and [`pi-subagents`](https://github.com/tintinweb/pi-subagents) ≥ 0.26 (subagents and package-shipped agents). Optional: `ask_user_question`, pi-tasks, `interactive_shell` (the adapter gives fallbacks when they are absent).
+The package binds to no model and no private tool. Models are discovered at setup time from `pi --list-models`; every tool it names is either a Pi built-in, its own, or an extension listed here. Each optional dependency has a fallback in the adapter, so the package works without it.
+
+| Dependency | Package | Why | Without it |
+| --- | --- | --- | --- |
+| Pi | `@earendil-works/pi-coding-agent` ≥ 1.9 | host; supplies `typebox` and the extension API as peers | — |
+| **pi-subagents** (required) | [`npm:@tintinweb/pi-subagents`](https://github.com/tintinweb/pi-subagents) ≥ 0.26 | the `Agent` tool and the package-shipped agents `poteto-agent` / `comment-sicko` | pstack's delegated steps run sequentially in the main chat, with a note that independent context is lost |
+| ask-user-question (optional) | any extension that registers `ask_user_question`, e.g. `npm:@juicesharp/rpiv-ask-user-question` | `/setup-pstack` and `pstack-sync` confirmations | questions are asked in chat with numbered options |
+| pi-tasks (optional) | `npm:@tintinweb/pi-tasks` | the playbook step list (`TaskCreate` / `TaskUpdate`) | the list is kept in the reply and updated each phase |
+| interactive-shell (optional) | `npm:pi-interactive-shell` | stands in for Cursor's `/loop` (monitor mode) | a timed shell command (`sleep N && <check>`) and re-check |
+| skill-creator (optional) | any `skill-creator` skill, e.g. `npm:@asnd/skill-creator` | stands in for Cursor's `create-skill` | follow the Agent Skills format at agentskills.io |
+
+Verified with Pi 1.9.1 and 1.10.0, pi-subagents 0.26.3. `tests/portability.test.mjs` fails the build if a hand-written file starts naming a tool outside this table or a specific provider.
+
+## Install
 
 ```bash
 pi install git:github.com/playmaker/pstack-pi      # or: pi install ./pstack-pi for a local checkout
@@ -69,7 +82,7 @@ When nothing changed upstream it says so and writes nothing. Script-only use: `n
 ## Develop and verify
 
 ```bash
-npm install          # devDependencies only: typescript, @types/node
+npm install          # devDependencies only: typescript, @types/node, and Pi's packages for typecheck
 npm run check        # build --check (output current + adapter complete) + all tests, offline
 npm run typecheck    # the extension against Pi's real types
 node scripts/build.mjs   # regenerate skills/ and agents/ after changing templates or transforms

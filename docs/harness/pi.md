@@ -10,7 +10,7 @@ If a Cursor field has no row below, drop it and say so in your reply. Never pass
 **`Task` → the `Agent` tool** (from `pi-subagents`). Same position in a step, same meaning: spawn one subagent with a self-contained brief. Map fields with the rows below. Give each `Agent` call a 3–5 word `description`. When pstack says "the chat that receives `/poteto-mode` owns every Task spawn", that chat is you; do the orchestration yourself and never let a delegate spawn the next playbook step. If the `Agent` tool is absent (pi-subagents not installed), do each delegated step yourself, one after another, and say in your reply that you lost independent context.
 
 <!-- term:AskQuestion -->
-**`AskQuestion` → `ask_user_question`** (the `@juicesharp/rpiv-ask-user-question` extension). Same options and descriptions; 2–4 options per question, up to 4 questions per call. Without the tool, ask in chat with numbered options and wait.
+**`AskQuestion` → `ask_user_question`**, when an extension in this session provides it (any package that registers a tool with that name). Same options and descriptions; 2–4 options per question, up to 4 questions per call. Without the tool, ask in chat with numbered options and wait.
 
 <!-- term:AskUserQuestion -->
 **`AskUserQuestion` (Claude Code's name) → `ask_user_question`** in Pi. Same mapping as `AskQuestion`.
@@ -49,7 +49,7 @@ If a Cursor field has no row below, drop it and say so in your reply. Never pass
 **A `claude-<family>-<version>-<effort>[-fast]` slug is a Cursor model id.** Never pass it to `Agent`. Resolve it in this order: the role's line in the models file (see `pstack-models.mdc`); else the calling skill's fallback; else a detected model of the same family (`pi --list-models`); else omit `model`. Split the slug: family, then effort as the last token (or the token before a trailing `fast`). Map effort with `xhigh → thinking: "xhigh"`, `high → "high"`, `medium → "medium"`, `low → "low"`. Drop `-fast`; Pi has no speed variant. Say in your reply which model you used.
 
 <!-- term:grok- -->
-**A `grok-*` slug is a Cursor model id.** Same resolution as `claude-`. In Pi a Grok model, when present, appears in `pi --list-models` under its own provider (for example `grok-yasoll/grok-4.5`); pass that exact id or omit `model`.
+**A `grok-*` slug is a Cursor model id.** Same resolution as `claude-`. In Pi a Grok model, when present, appears in `pi --list-models` under whatever provider serves it; pass the exact `<provider>/<model>` id it lists or omit `model`.
 
 <!-- term:gpt- -->
 **A `gpt-*` slug is a Cursor model id.** Same resolution as `claude-`. Match the family to a detected `gpt-*` model if one exists; otherwise omit `model`.
@@ -129,7 +129,7 @@ If a Cursor field has no row below, drop it and say so in your reply. Never pass
 | `Task` | `Agent` |
 | `AskQuestion`, `AskUserQuestion` | `ask_user_question` |
 | todolist, `TodoWrite` | `TaskCreate`, `TaskUpdate`, `TaskList` |
-| `Grep`, `Glob` | `ffgrep`, `fffind`; `bash` with `rg` when absent |
+| `Grep`, `Glob` | `grep`, `find` (Pi built-ins), or whatever grep/find tools the session offers; `bash` with `rg` when neither exists |
 | `Read` | `read` |
 | `Skill` | `read` the SKILL.md and follow it; or `/skill:<name>` when telling the user |
 | `WebFetch`, `WebSearch` | `mcp` web tool when configured; else say so |
