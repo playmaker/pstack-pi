@@ -65,7 +65,30 @@ export async function materializeSource(source, workDir) {
   const run = (args) => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] });
   run(["clone", "--depth", "1", "--filter=blob:none", "--sparse", detected.url, workDir]);
   run(["-C", workDir, "sparse-checkout", "set", detected.path]);
+  // The monorepo HEAD moves whenever any plugin changes. Deepen (cheap with
+  // blob:none) until history reaches the last commit that touched pstack, so
+  // the report can tell "HEAD moved" from "pstack changed". A depth-1 clone
+  // answers any path query with HEAD itself, so deepen before trusting it.
+  const head = () => git(workDir, ["rev-parse", "HEAD"]);
+  for (const depth of [300, 1500]) {
+    try {
+      run(["-C", workDir, "fetch", "--quiet", "--deepen=" + depth]);
+    } catch {
+      break;
+    }
+    const last = lastPathCommit(workDir, detected.path);
+    const touchedHead = git(workDir, ["show", "-s", "--format=%h", "HEAD", "--", detected.path]);
+    if (last && (last.hash !== head()?.slice(0, last.hash.length) || touchedHead)) break;
+  }
   return { ...detected, dir: join(workDir, detected.path) };
+}
+
+/** Short hash + date of the last commit touching `path` in the repo at `repoDir`, or null. */
+export function lastPathCommit(repoDir, path) {
+  const line = git(repoDir, ["log", "-1", "--format=%h %ad", "--date=short", "--", path]);
+  if (!line) return null;
+  const [hash, date] = line.split(" ");
+  return { hash, date };
 }
 
 export function sourceMeta(srcDir, detected) {
@@ -78,7 +101,7 @@ export function sourceMeta(srcDir, detected) {
     path: detected.kind === "git" ? detected.path : null,
     localSource: detected.kind === "local" ? detected.dir : null,
     commit,
-    lastTouch,
+    lastTouch: lastTouch ?? null,
     version: plugin.version,
     syncedAt: new Date().toISOString(),
   };
@@ -199,8 +222,12 @@ function readMeta(dir) {
 
 /** HEAD commit of the git repo that contains `dir`, or null. */
 function gitCommit(dir) {
-  const top = git(dir, ["rev-parse", "--show-toplevel"]);
+  const top = gitTop(dir);
   return top ? git(top, ["rev-parse", "HEAD"]) : null;
+}
+
+function gitTop(dir) {
+  return git(dir, ["rev-parse", "--show-toplevel"]);
 }
 
 function safeRead(file) {
@@ -257,12 +284,14 @@ export function makeReport({ beforeDir, afterDir, adapter, terms = TERMS, before
   const b = beforeMeta ?? readMeta(beforeDir);
   const a = afterMeta ?? readMeta(afterDir);
   const commitOf = (dir, meta) => meta?.commit ?? gitCommit(dir);
+  const lastChange = afterMeta?.lastTouchCommit ?? lastPathCommit(gitTop(afterDir) ?? afterDir, relative(gitTop(afterDir) ?? afterDir, afterDir)) ?? null;
   const summary = { accept: 0, adapter: 0, transform: 0, decision: 0 };
   for (const i of items) summary[i.category] += 1;
   return {
     upToDate: items.length === 0,
     version: { from: b?.version ?? pluginVersion(beforeDir), to: a?.version ?? pluginVersion(afterDir) },
     commits: { from: commitOf(beforeDir, b), to: commitOf(afterDir, a) },
+    pstackLastChange: lastChange,
     items,
     summary,
     scanDiff,
@@ -276,8 +305,15 @@ export function renderReportMarkdown(report) {
   if (report.commits?.to) lines.push(`- Upstream commit: \`${report.commits.to.slice(0, 7)}\``);
   else lines.push("- Upstream commit: unknown (local source without git); the version identifies the sync");
   lines.push(`- Changed files: ${report.items.length} (${report.summary.accept} accept, ${report.summary.adapter} adapter, ${report.summary.transform} transform, ${report.summary.decision} decision)`, ``);
+  const last = report.pstackLastChange;
   if (report.upToDate) {
-    lines.push("Already up to date. Nothing to apply.");
+    lines.push(`Already up to date. Nothing to apply.`);
+    if (report.commits?.from && report.commits?.to && report.commits.from !== report.commits.to) {
+      lines.push("");
+      lines.push(
+        `The monorepo HEAD moved (${report.commits.from.slice(0, 7)} → ${report.commits.to.slice(0, 7)}), but no commit touched \`pstack/\`: its last change is ${last ? `\`${last.hash}\` (${last.date})` : "unknown"}. Other plugins in cursor/plugins changed, not pstack.`,
+      );
+    }
     return lines.join("\n") + "\n";
   }
   const groups = [["decision", "Needs your decision"], ["adapter", "Needs an adapter row"], ["transform", "Core file changed"], ["accept", "Accepted automatically"]];

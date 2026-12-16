@@ -19,7 +19,7 @@ Keep this Pi package current with `cursor/plugins/pstack` without hand-merging. 
 
 ### 1. Report
 
-Run `node scripts/sync.mjs --report`. With no `--source` it clones `cursor/plugins` sparsely into `tmp/sync-src` and compares that `pstack/` folder with `upstream/`. Pass `--source <path>` to compare against a local checkout instead (use it when offline or to test a fork). Exit code 0 with `Already up to date` means nothing changed upstream: say so, name the vendored version and commit from the report, and stop. The report lands in `tmp/sync/report.json` and `tmp/sync/report.md`; `tmp/` is git-ignored.
+Run `node scripts/sync.mjs --report`. With no `--source` it clones `cursor/plugins` sparsely into `tmp/sync-src` and compares that `pstack/` folder with `upstream/`. Pass `--source <path>` to compare against a local checkout instead (use it when offline or to test a fork). Exit code 0 with `Already up to date` means nothing changed in `pstack/`: say so, name the vendored version and commit from the report, and stop. When the report adds that the monorepo HEAD moved, tell the user plainly that other plugins in `cursor/plugins` changed, not pstack, and quote the last pstack commit and date it names. Do not re-run, do not log, do not look for work. The report lands in `tmp/sync/report.json` and `tmp/sync/report.md`; `tmp/` is git-ignored.
 
 The script scans every changed file for the Cursor names from `scripts/lib/terms.mjs` and sorts each change:
 

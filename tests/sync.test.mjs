@@ -179,3 +179,15 @@ test("parseArgv handles flags, values and repeated keys", () => {
 test("scanTree is re-exported through sync for the report", () => {
   assert.equal(typeof scanTree, "function");
 });
+
+test("an up-to-date report explains a moved monorepo HEAD and names pstack's last change", () => {
+  const dir = copyUpstream();
+  const report = makeReport({ beforeDir: dir, afterDir: dir, adapter: readFileSync(join(root, "docs/harness/pi.md"), "utf8") });
+  const md = renderReportMarkdown({ ...report, commits: { from: "8b41f6814e682e6c", to: "65f7ce6abc" }, pstackLastChange: { hash: "aa9d1df", date: "2026-12-03" } });
+  assert.ok(md.includes("Already up to date"));
+  assert.ok(md.includes("monorepo HEAD moved (8b41f68 → 65f7ce6)"));
+  assert.ok(md.includes("no commit touched `pstack/`"));
+  assert.ok(md.includes("`aa9d1df` (2026-12-03)"));
+  const plain = renderReportMarkdown({ ...report, commits: { from: "aaaaaaa", to: "aaaaaaa" } });
+  assert.ok(!plain.includes("monorepo HEAD moved"), "no noise when the HEAD did not move");
+});
