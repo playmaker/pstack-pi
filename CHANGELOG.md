@@ -4,7 +4,7 @@ Changes to the Pi package. Upstream pstack content is vendored; this log records
 
 ## [0.1.0] - 2026-12-17
 
-Published to npm as `@playmaker/pstack-pi`.
+Published to npm as `@zongchenghao/pstack-pi`.
 
 ### Changed
 

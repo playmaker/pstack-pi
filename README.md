@@ -24,7 +24,7 @@ Verified with Pi 1.9.1 and 1.10.0, pi-subagents 0.26.3. `tests/portability.test.
 ## Install
 
 ```bash
-pi install npm:@playmaker/pstack-pi               # or: pi install git:github.com/playmaker/pstack-pi
+pi install npm:@zongchenghao/pstack-pi               # or: pi install git:github.com/playmaker/pstack-pi
 pi
 /skill:setup-pstack                                    # pick a budget; writes ~/.pi/agent/pstack/models.md
 /poteto-mode <task>                                    # go

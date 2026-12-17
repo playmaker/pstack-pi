@@ -1,5 +1,5 @@
 {
-  "name": "@playmaker/pstack-pi",
+  "name": "@zongchenghao/pstack-pi",
   "version": "0.1.0",
   "description": "Lauren Tan's pstack (cursor/plugins/pstack) as a native Pi package: skills, playbooks, role agents, adapter, and an upstream-sync skill.",
   "license": "MIT",

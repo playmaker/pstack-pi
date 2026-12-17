@@ -95,10 +95,13 @@ test("every backticked tool-like identifier in hand-written files is a Pi built-
 
 test("no private provider ids, machine paths, or personal names leak into hand-written files", () => {
   // `/Users/you/...` is the adapter's generic example path; anything else under /Users is a real home.
+  // The npm package name is a public identifier read from package.json; only it is exempt, so a
+  // scope that happens to contain a personal name does not fail while any other mention still does.
+  const npmName = JSON.parse(text("package.json")).name;
   const banned = [/minimax/i, /yasoll/, /zongchenghao/, /\/Users\/(?!you\/)[a-z]+/, /custom-my-/, /qwen3?\.8/, /kimi-k3/, /@jd\.com/];
   const hits = [];
   for (const rel of HAND_WRITTEN) {
-    const t = text(rel);
+    const t = text(rel).replaceAll(npmName, "@scope/pkg");
     for (const re of banned) if (re.test(t)) hits.push(`${rel}: ${re}`);
   }
   assert.deepEqual(hits, [], `private binding(s):\n${hits.join("\n")}`);
