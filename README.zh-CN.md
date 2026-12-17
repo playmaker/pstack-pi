@@ -24,7 +24,7 @@
 ## 安装
 
 ```bash
-pi install git:github.com/playmaker/pstack-pi      # 或 pi install ./pstack-pi 本地安装
+pi install npm:@playmaker/pstack-pi               # 或 pi install git:github.com/playmaker/pstack-pi
 pi
 /skill:setup-pstack                                    # 选预算，写 ~/.pi/agent/pstack/models.md
 /poteto-mode <task>                                    # 开始

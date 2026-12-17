@@ -2,13 +2,13 @@
 
 Changes to the Pi package. Upstream pstack content is vendored; this log records syncs and package work. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the package follows [SemVer](https://semver.org/).
 
-## [Unreleased]
+## [0.1.0] - 2026-12-17
+
+Published to npm as `@playmaker/pstack-pi`.
 
 ### Changed
 
 - Portability: `poteto-agent` no longer scopes `tools:` (all Pi built-ins by default) and `comment-sicko` names only Pi built-ins (`read, bash, grep, find, ls`). Neither agent, the adapter nor the templates name an extension tool or a provider id any more. `tests/portability.test.mjs` keeps it that way; the README documents every dependency with its fallback.
-
-## [0.1.0] - 2026-12-11
 
 ### Added
 
